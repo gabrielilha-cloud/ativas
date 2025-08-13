@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Consulta de Dados</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    h2 { margin-top: 30px; }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Dados Consultados</h1>
+  <button onclick="buscarDados()">Buscar Dados</button>
+
+  <h2>Dados 2</h2>
+  <ul id="lista2"></ul>
+
+  <h2>Dados 3</h2>
+  <ul id="lista3"></ul>
+
+  <script>
+    async function buscarDados() {
+      try {
+        const resposta = await fetch('/api/dados');
+        const json = await resposta.json();
+
+        const lista2 = document.getElementById('lista2');
+        const lista3 = document.getElementById('lista3');
+
+        lista2.innerHTML = '';
+        lista3.innerHTML = '';
+
+        json.dados2.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = `${item.id} - ${item.nome}`;
+          lista2.appendChild(li);
+        });
+
+        json.dados3.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = `${item.id} - ${item.nome}`;
+          lista3.appendChild(li);
+        });
+      } catch (erro) {
+        alert('Erro ao buscar dados');
+        console.error(erro);
+      }
+    }
+  </script>
+</body>
+</html>
